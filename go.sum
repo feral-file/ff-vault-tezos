@@ -24,8 +24,8 @@ github.com/ethereum/go-ethereum v1.17.11 h1:Q0sVOeGVnOBOSvSWXYfS8TnAIGrh9eyHfHpw
 github.com/ethereum/go-ethereum v1.17.11/go.mod h1:fNDrOOwG5/Ei9EyhZcnBKlR5OGoa/VYvIfG5wiA+l8U=
 github.com/fatih/color v1.13.0 h1:8LOYc1KYPPmyKMuN8QV2DNRWNbLo6LZ0iLs8+mlH53w=
 github.com/fatih/color v1.13.0/go.mod h1:kLAiJbzzSOZDVNGyDpeOxJ47H46qBXwg5ILebYFFOfk=
-github.com/feral-file/go-ed25519-hd v1.0.1-0.20261223100037-3399b7fbaa5f h1:j6/Se1mXucvuvX6ZbEE0gyhDwz0S4oZ/+OarMxJ20v4=
-github.com/feral-file/go-ed25519-hd v1.0.1-0.20261223100037-3399b7fbaa5f/go.mod h1:CViD0A59eIuFHdTK4Fv/t8e37KtbVAocAJoo5kxHazA=
+github.com/feral-file/go-ed25519-hd v1.1.0 h1:4i7m3xq5wUGpnEz07dpqoSpQzgD7S7PyarLrW9ZfcT0=
+github.com/feral-file/go-ed25519-hd v1.1.0/go.mod h1:CViD0A59eIuFHdTK4Fv/t8e37KtbVAocAJoo5kxHazA=
 github.com/google/gofuzz v1.2.0 h1:xRy4A+RhZaiKjJ1bPfwQ8sedCA+YS2YcCHW6ec7JMi0=
 github.com/google/gofuzz v1.2.0/go.mod h1:dBl0BpW6vV/+mYPU4Po3pmUjxk6FQPldtuIdl/M65Eg=
 github.com/holiman/uint256 v1.3.2 h1:a9EgMPSC1AAaj1SZL5zIQD3WbwTuHrMGOerLjGmM/TA=
