@@ -5,7 +5,7 @@ go 1.25.0
 require (
 	blockwatch.cc/tzgo v1.16.5
 	github.com/ethereum/go-ethereum v1.17.11
-	github.com/feral-file/go-ed25519-hd v1.0.0
+	github.com/feral-file/go-ed25519-hd v1.0.1-0.20261223100037-3399b7fbaa5f
 	github.com/stretchr/testify v1.12.1
 )
 
