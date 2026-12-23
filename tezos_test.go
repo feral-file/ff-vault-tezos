@@ -1,6 +1,7 @@
 package tezos
 
 import (
+	"context"
 	"encoding/hex"
 	"fmt"
 	"net/http"
@@ -102,6 +103,24 @@ func TestDeriveAccount(t *testing.T) {
 		require.NoError(t, err)
 		_, err = nw.DeriveAccount(ww.index)
 		assert.EqualError(t, err, ed25519hd.ErrWrongDerivePath.Error())
+	}
+}
+
+// Deriving an account must not change the key the original wallet sends with.
+func TestDeriveAccountKeepsParentSigner(t *testing.T) {
+	w := testWallet(t)[0]
+	s, _ := hex.DecodeString(w.seed)
+	nw, err := NewWallet(s, w.network, w.rpcURL)
+	require.NoError(t, err)
+	dw, err := nw.DeriveAccount(1)
+	require.NoError(t, err)
+	require.NotEqual(t, nw.Account(), dw.Account())
+
+	for _, x := range []*Wallet{nw, dw} {
+		addrs, err := x.RPCClient().Signer.ListAddresses(context.Background())
+		require.NoError(t, err)
+		require.Len(t, addrs, 1)
+		assert.EqualValues(t, x.Account(), addrs[0].String())
 	}
 }
 

@@ -59,7 +59,10 @@ func NewWallet(seed []byte, network string, rpcURL string) (*Wallet, error) {
 		return nil, err
 	}
 
-	dpk, _ := pk.DeriveChildPrivateKey(buildDerivePath(DefaultAccountIndex))
+	dpk, err := pk.DeriveChildPrivateKey(buildDerivePath(DefaultAccountIndex))
+	if err != nil {
+		return nil, err
+	}
 	key := toTzgoPrivateKey(*dpk)
 
 	c, err := rpc.NewClient(rpcURL, nil)
@@ -97,7 +100,9 @@ func (w *Wallet) DeriveAccount(index uint) (*Wallet, error) {
 		return nil, err
 	}
 	key := toTzgoPrivateKey(*dpk)
-	rpc := w.rpcClient
+	// The derived wallet signs with its own key, so it needs its own client:
+	// setting the signer on the shared one would change the key w sends with.
+	rpc := *w.rpcClient
 	rpc.Signer = signer.NewFromKey(key)
 
 	return &Wallet{
@@ -105,7 +110,7 @@ func (w *Wallet) DeriveAccount(index uint) (*Wallet, error) {
 		masterKey:    w.masterKey,
 		privateKey:   key,
 		accountIndex: index,
-		rpcClient:    rpc,
+		rpcClient:    &rpc,
 	}, nil
 }
 
